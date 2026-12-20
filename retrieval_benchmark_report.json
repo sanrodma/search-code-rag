@@ -1,0 +1,323 @@
+{
+  "status": "ok",
+  "created_at": "2026-12-20T20:55:45Z",
+  "strategies": {
+    "semantic": {
+      "recall_at_5": 0.875,
+      "recall_at_10": 0.875,
+      "precision_at_5": 0.15,
+      "mrr": 0.625,
+      "stale_result_count": 0
+    },
+    "lexical": {
+      "recall_at_5": 0.375,
+      "recall_at_10": 0.375,
+      "precision_at_5": 0.025,
+      "mrr": 0.0625,
+      "stale_result_count": 0
+    },
+    "hybrid": {
+      "recall_at_5": 0.875,
+      "recall_at_10": 0.875,
+      "precision_at_5": 0.15,
+      "mrr": 0.625,
+      "stale_result_count": 0
+    }
+  },
+  "queries": [
+    {
+      "id": "exact-symbol",
+      "query": "recommend_movies",
+      "strategies": {
+        "semantic": {
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.2,
+          "stale_result_count": 0,
+          "top_paths": [
+            "src/recommender.py",
+            "src/recommender.py",
+            "src/api.py"
+          ]
+        },
+        "lexical": {
+          "reciprocal_rank": 0.5,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.2,
+          "stale_result_count": 0,
+          "top_paths": [
+            "src/api.py",
+            "src/recommender.py"
+          ]
+        },
+        "hybrid": {
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.2,
+          "stale_result_count": 0,
+          "top_paths": [
+            "src/recommender.py",
+            "src/api.py",
+            "src/recommender.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "semantic",
+      "query": "how does the application recommend movies",
+      "strategies": {
+        "semantic": {
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.2,
+          "stale_result_count": 0,
+          "top_paths": [
+            "src/recommender.py",
+            "src/recommender.py",
+            "src/api.py",
+            "src/database.py",
+            "src/database.py"
+          ]
+        },
+        "lexical": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": []
+        },
+        "hybrid": {
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.2,
+          "stale_result_count": 0,
+          "top_paths": [
+            "src/recommender.py",
+            "src/recommender.py",
+            "src/api.py",
+            "src/database.py",
+            "src/database.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reference",
+      "query": "recommend_movies usage",
+      "strategies": {
+        "semantic": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": [
+            "src/recommender.py",
+            "src/api.py",
+            "src/recommender.py",
+            "src/database.py"
+          ]
+        },
+        "lexical": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": []
+        },
+        "hybrid": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": [
+            "src/recommender.py",
+            "src/api.py",
+            "src/recommender.py",
+            "src/database.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "documentation",
+      "query": "authentication configuration",
+      "strategies": {
+        "semantic": {
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.2,
+          "stale_result_count": 0,
+          "top_paths": [
+            "docs/authentication.md"
+          ]
+        },
+        "lexical": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": []
+        },
+        "hybrid": {
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.2,
+          "stale_result_count": 0,
+          "top_paths": [
+            "docs/authentication.md"
+          ]
+        }
+      }
+    },
+    {
+      "id": "multi-file",
+      "query": "database repository movie data",
+      "strategies": {
+        "semantic": {
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.4,
+          "stale_result_count": 0,
+          "top_paths": [
+            "src/database.py",
+            "src/recommender.py",
+            "src/recommender.py",
+            "src/api.py",
+            "src/database.py"
+          ]
+        },
+        "lexical": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": []
+        },
+        "hybrid": {
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.4,
+          "stale_result_count": 0,
+          "top_paths": [
+            "src/database.py",
+            "src/recommender.py",
+            "src/recommender.py",
+            "src/api.py",
+            "src/database.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cross-project",
+      "query": "billing invoice implementation",
+      "strategies": {
+        "semantic": {
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.2,
+          "stale_result_count": 0,
+          "top_paths": [
+            "src/billing.py"
+          ]
+        },
+        "lexical": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": []
+        },
+        "hybrid": {
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.2,
+          "stale_result_count": 0,
+          "top_paths": [
+            "src/billing.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative",
+      "query": "quantum cryptographic compiler",
+      "strategies": {
+        "semantic": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 1,
+          "recall_at_10": 1,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": []
+        },
+        "lexical": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 1,
+          "recall_at_10": 1,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": []
+        },
+        "hybrid": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 1,
+          "recall_at_10": 1,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": []
+        }
+      }
+    },
+    {
+      "id": "stale",
+      "query": "legacy parser removed",
+      "strategies": {
+        "semantic": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 1,
+          "recall_at_10": 1,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": []
+        },
+        "lexical": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 1,
+          "recall_at_10": 1,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": []
+        },
+        "hybrid": {
+          "reciprocal_rank": 0,
+          "recall_at_5": 1,
+          "recall_at_10": 1,
+          "precision_at_5": 0.0,
+          "stale_result_count": 0,
+          "top_paths": []
+        }
+      }
+    }
+  ],
+  "embedding_mode": "configured_embedding"
+}

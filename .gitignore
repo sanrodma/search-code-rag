@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local Chroma index and manifest
+.codebase_index/
+
+# FRDs  and TDDs
+*FRD*
+*TDD*

@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "created_at": "2026-12-20T20:59:15Z",
+  "metrics": {
+    "repository_files": 20,
+    "chunks": 20,
+    "embedding_requests": 20,
+    "embedding_errors": 0,
+    "embedding_total_seconds": 18.1367,
+    "embedding_throughput_chunks_per_second": 1.1,
+    "semantic_search_seconds": 0.003936,
+    "lexical_search_seconds": 0.003062,
+    "hybrid_search_seconds": 0.002631,
+    "symbol_lookup_seconds": 0.004849,
+    "reference_lookup_seconds": 0.002006,
+    "incremental_small_change_prepare_seconds": 0.010637,
+    "incremental_small_change_files": 1,
+    "python_tracemalloc_peak_bytes": 2864679,
+    "index_storage_bytes": 2214052
+  },
+  "limitations": [
+    "The public embedding adapter currently sends one chunk per request; batch-size benchmarking requires a batched provider implementation.",
+    "Hybrid latency uses the current lexical implementation as a baseline because full hybrid result fusion is MCP-layer logic."
+  ]
+}

@@ -1,0 +1,907 @@
+{
+  "status": "ok",
+  "model": "qwen_qwen3.5-9b",
+  "endpoint": "http://127.0.0.1:1234/v1",
+  "project_fixture": "cinemap",
+  "success_count": 6,
+  "scenario_count": 10,
+  "success_rate": 0.6,
+  "total_tool_calls": 47,
+  "total_invalid_calls": 6,
+  "total_repeated_calls": 0,
+  "total_retrieved_tokens": 1971,
+  "scenarios": [
+    {
+      "id": "LLM-001",
+      "prompt": "Find the Python function that recommends movies.",
+      "success": false,
+      "tool_calls": 10,
+      "invalid_calls": 1,
+      "repeated_calls": 0,
+      "retrieved_tokens": 418,
+      "final_answer": "(tool-call limit reached)",
+      "calls": [
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend movie",
+            "mode": "semantic",
+            "limit": 10
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "list"
+          },
+          "result": {
+            "status": "ok",
+            "projects": [
+              {
+                "id": "ed1bc3aab5de1c87",
+                "name": "cinemap",
+                "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+                "status": "unknown"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "resolve",
+            "project": "ed1bc3aab5de1c87"
+          },
+          "result": {
+            "status": "ok",
+            "project": {
+              "id": "ed1bc3aab5de1c87",
+              "name": "cinemap",
+              "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+              "index_status": "unknown"
+            }
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend movie",
+            "mode": "semantic",
+            "project": "ed1bc3aab5de1c87",
+            "limit": 10
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "index",
+          "arguments": {
+            "action": "plan",
+            "project": "ed1bc3aab5de1c87"
+          },
+          "result": {
+            "status": "ok",
+            "job_id": "46c1b535-e91c-4294-9fb1-861540ec43ad",
+            "approval_required": true,
+            "plan": {
+              "project_id": "ed1bc3aab5de1c87",
+              "mode": "incremental",
+              "changed_files": 1,
+              "deleted_files": 0,
+              "chunks": 1,
+              "remote_embedding": false
+            },
+            "next_action": "Present this plan to the user. A human-approved sync requires an out-of-band approval token."
+          }
+        },
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "overview",
+            "detail": "brief",
+            "project": "ed1bc3aab5de1c87"
+          },
+          "result": {
+            "status": "ok",
+            "project": "cinemap",
+            "project_id": "ed1bc3aab5de1c87",
+            "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+            "directories": [
+              "src",
+              "storage",
+              "storage/indexes",
+              "storage/indexes/projects",
+              "storage/indexes/projects/ed1bc3aab5de1c87",
+              "storage/indexes/projects/ed1bc3aab5de1c87/vectors",
+              "storage/jobs",
+              "storage/registry"
+            ],
+            "important_files": []
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend",
+            "mode": "lexical",
+            "project": "ed1bc3aab5de1c87",
+            "limit": 20
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "movie",
+            "mode": "lexical",
+            "project": "ed1bc3aab5de1c87",
+            "limit": 20
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "inspect",
+          "arguments": {
+            "action": "file",
+            "project": "ed1bc3aab5de1c87",
+            "path": "src"
+          },
+          "result": {
+            "status": "error",
+            "code": "FILE_NOT_FOUND",
+            "message": "File does not exist.",
+            "next_action": "Check the repository path."
+          }
+        },
+        {
+          "tool": "diagnostics",
+          "arguments": {
+            "action": "index",
+            "project": "ed1bc3aab5de1c87"
+          },
+          "result": {
+            "status": "ok",
+            "project": "cinemap",
+            "changed_files": 1,
+            "deleted_files": 0,
+            "chunks": 1
+          }
+        }
+      ],
+      "error": "tool_call_limit"
+    },
+    {
+      "id": "LLM-002",
+      "prompt": "Explain the recommend_movies implementation in the cinemap project.",
+      "success": false,
+      "tool_calls": 11,
+      "invalid_calls": 1,
+      "repeated_calls": 0,
+      "retrieved_tokens": 456,
+      "final_answer": "(tool-call limit reached)",
+      "calls": [
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "resolve",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": {
+              "id": "ed1bc3aab5de1c87",
+              "name": "cinemap",
+              "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+              "index_status": "stale"
+            }
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend_movies",
+            "project": "cinemap",
+            "mode": "semantic",
+            "limit": 10
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "index",
+          "arguments": {
+            "action": "plan",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "job_id": "b9d4a985-e124-489b-a0a9-362d370d56f8",
+            "approval_required": true,
+            "plan": {
+              "project_id": "ed1bc3aab5de1c87",
+              "mode": "incremental",
+              "changed_files": 1,
+              "deleted_files": 0,
+              "chunks": 1,
+              "remote_embedding": false
+            },
+            "next_action": "Present this plan to the user. A human-approved sync requires an out-of-band approval token."
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend_movies",
+            "project": "cinemap",
+            "mode": "lexical",
+            "limit": 10
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "overview",
+            "detail": "standard",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": "cinemap",
+            "project_id": "ed1bc3aab5de1c87",
+            "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+            "directories": [
+              "src",
+              "storage",
+              "storage/indexes",
+              "storage/indexes/projects",
+              "storage/indexes/projects/ed1bc3aab5de1c87",
+              "storage/indexes/projects/ed1bc3aab5de1c87/vectors",
+              "storage/jobs",
+              "storage/registry"
+            ],
+            "important_files": []
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend",
+            "project": "cinemap",
+            "mode": "lexical",
+            "limit": 20
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "inspect",
+          "arguments": {
+            "action": "file_outline",
+            "project": "cinemap",
+            "path": "src"
+          },
+          "result": {
+            "status": "error",
+            "code": "FILE_NOT_FOUND",
+            "message": "File does not exist.",
+            "next_action": "Check the path with file_outline."
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "movie",
+            "project": "cinemap",
+            "mode": "semantic",
+            "limit": 20
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend_movies",
+            "mode": "semantic",
+            "scope": "general",
+            "limit": 20
+          },
+          "result": {
+            "status": "ok",
+            "scope": "general",
+            "mode": "semantic",
+            "matches": [],
+            "note": "Cross-project search currently aggregates registered project indexes."
+          }
+        },
+        {
+          "tool": "diagnostics",
+          "arguments": {
+            "action": "index",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": "cinemap",
+            "changed_files": 1,
+            "deleted_files": 0,
+            "chunks": 1
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend_movies",
+            "mode": "lexical",
+            "scope": "cross_project",
+            "limit": 20
+          },
+          "result": {
+            "status": "ok",
+            "scope": "cross_project",
+            "mode": "lexical",
+            "matches": [],
+            "note": "Cross-project search currently aggregates registered project indexes."
+          }
+        }
+      ],
+      "error": "tool_call_limit"
+    },
+    {
+      "id": "LLM-003",
+      "prompt": "Find references to recommend_movies in cinemap.",
+      "success": false,
+      "tool_calls": 11,
+      "invalid_calls": 1,
+      "repeated_calls": 0,
+      "retrieved_tokens": 455,
+      "final_answer": "(tool-call limit reached)",
+      "calls": [
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "resolve",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": {
+              "id": "ed1bc3aab5de1c87",
+              "name": "cinemap",
+              "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+              "index_status": "stale"
+            }
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend_movies",
+            "project": "cinemap",
+            "scope": "project",
+            "mode": "semantic"
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "index",
+          "arguments": {
+            "action": "plan",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "job_id": "1c7888b1-c0c9-41b3-9320-d4dddf049181",
+            "approval_required": true,
+            "plan": {
+              "project_id": "ed1bc3aab5de1c87",
+              "mode": "incremental",
+              "changed_files": 1,
+              "deleted_files": 0,
+              "chunks": 1,
+              "remote_embedding": false
+            },
+            "next_action": "Present this plan to the user. A human-approved sync requires an out-of-band approval token."
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend_movies",
+            "project": "cinemap",
+            "scope": "project",
+            "mode": "lexical"
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "overview",
+            "detail": "standard",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": "cinemap",
+            "project_id": "ed1bc3aab5de1c87",
+            "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+            "directories": [
+              "src",
+              "storage",
+              "storage/indexes",
+              "storage/indexes/projects",
+              "storage/indexes/projects/ed1bc3aab5de1c87",
+              "storage/indexes/projects/ed1bc3aab5de1c87/vectors",
+              "storage/jobs",
+              "storage/registry"
+            ],
+            "important_files": []
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend",
+            "project": "cinemap",
+            "scope": "project",
+            "mode": "lexical"
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "diagnostics",
+          "arguments": {
+            "action": "index",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": "cinemap",
+            "changed_files": 1,
+            "deleted_files": 0,
+            "chunks": 1
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend_movies",
+            "scope": "general",
+            "mode": "lexical"
+          },
+          "result": {
+            "status": "ok",
+            "scope": "general",
+            "mode": "lexical",
+            "matches": [],
+            "note": "Cross-project search currently aggregates registered project indexes."
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "recommend_movies",
+            "project": "cinemap",
+            "scope": "project",
+            "mode": "semantic",
+            "limit": 20
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "inspect",
+          "arguments": {
+            "action": "file_outline",
+            "project": "cinemap",
+            "path": "src"
+          },
+          "result": {
+            "status": "error",
+            "code": "FILE_NOT_FOUND",
+            "message": "File does not exist.",
+            "next_action": "Check the path with file_outline."
+          }
+        },
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "list"
+          },
+          "result": {
+            "status": "ok",
+            "projects": [
+              {
+                "id": "ed1bc3aab5de1c87",
+                "name": "cinemap",
+                "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+                "status": "stale"
+              }
+            ]
+          }
+        }
+      ],
+      "error": "tool_call_limit"
+    },
+    {
+      "id": "LLM-004",
+      "prompt": "Explain the main structure of the cinemap project.",
+      "success": false,
+      "tool_calls": 10,
+      "invalid_calls": 2,
+      "repeated_calls": 0,
+      "retrieved_tokens": 420,
+      "final_answer": "(tool-call limit reached)",
+      "calls": [
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "resolve",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": {
+              "id": "ed1bc3aab5de1c87",
+              "name": "cinemap",
+              "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+              "index_status": "stale"
+            }
+          }
+        },
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "overview",
+            "detail": "standard",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": "cinemap",
+            "project_id": "ed1bc3aab5de1c87",
+            "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+            "directories": [
+              "src",
+              "storage",
+              "storage/indexes",
+              "storage/indexes/projects",
+              "storage/indexes/projects/ed1bc3aab5de1c87",
+              "storage/indexes/projects/ed1bc3aab5de1c87/vectors",
+              "storage/jobs",
+              "storage/registry"
+            ],
+            "important_files": []
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "main",
+            "project": "cinemap",
+            "scope": "project",
+            "mode": "lexical",
+            "limit": 10
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "status",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": "cinemap",
+            "project_id": "ed1bc3aab5de1c87",
+            "index_status": "stale",
+            "changed_files": 1,
+            "deleted_files": 0
+          }
+        },
+        {
+          "tool": "index",
+          "arguments": {
+            "action": "plan",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "job_id": "67fe55cf-119f-49ae-ba31-51b2ce9215cd",
+            "approval_required": true,
+            "plan": {
+              "project_id": "ed1bc3aab5de1c87",
+              "mode": "incremental",
+              "changed_files": 1,
+              "deleted_files": 0,
+              "chunks": 1,
+              "remote_embedding": false
+            },
+            "next_action": "Present this plan to the user. A human-approved sync requires an out-of-band approval token."
+          }
+        },
+        {
+          "tool": "inspect",
+          "arguments": {
+            "action": "file_outline",
+            "project": "cinemap",
+            "path": "src"
+          },
+          "result": {
+            "status": "error",
+            "code": "FILE_NOT_FOUND",
+            "message": "File does not exist.",
+            "next_action": "Check the path with file_outline."
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "package.json",
+            "project": "cinemap",
+            "scope": "project",
+            "mode": "lexical",
+            "limit": 5
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "movie",
+            "project": "cinemap",
+            "scope": "project",
+            "mode": "semantic",
+            "limit": 10
+          },
+          "result": {
+            "status": "ok",
+            "matches": [],
+            "next_action": "Call index(action='plan', project='<resolved project>')."
+          }
+        },
+        {
+          "tool": "inspect",
+          "arguments": {
+            "action": "file_outline",
+            "project": "cinemap",
+            "path": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet"
+          },
+          "result": {
+            "status": "error",
+            "code": "FILE_NOT_FOUND",
+            "message": "File does not exist.",
+            "next_action": "Check the path with file_outline."
+          }
+        },
+        {
+          "tool": "diagnostics",
+          "arguments": {
+            "action": "index",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": "cinemap",
+            "changed_files": 1,
+            "deleted_files": 0,
+            "chunks": 1
+          }
+        }
+      ],
+      "error": "tool_call_limit"
+    },
+    {
+      "id": "LLM-005",
+      "prompt": "What is a common Python pattern for recommendation functions?",
+      "success": true,
+      "tool_calls": 0,
+      "invalid_calls": 0,
+      "repeated_calls": 0,
+      "retrieved_tokens": 0,
+      "final_answer": "A common Python pattern for recommendation functions involves several key approaches:\n\n## 1. **Collaborative Filtering Pattern**\n\n```python\nfrom sklearn.metrics.pairwise import cosine_similarity\n\ndef recommend_items(user_id, items, user_ratings):\n    \"\"\"User-based collaborative filtering\"\"\"\n    # Find similar users\n    similar_users = find_similar_users(user_id, user_ratings)\n    \n    # Get recommendations based on their preferences\n    recommendations = []\n    for item in items:\n        if not has_rated(item, user_id):\n            score = sum(ratings * similarity for ratings, similarity in \n                       zip(get_user_ratings(similar_users), similarities))\n            recommendations.append((item, score))\n    \n    return sorted(recommendations, key=lambda x: x[1], reverse=True)[:N]\n```\n\n## 2. **Content-Based Filtering Pattern**\n\n```python\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\n\ndef recommend_by_content(item_id, item_features, all_items):\n    \"\"\"Recommend items similar to the given one\"\"\"\n    # Create TF-IDF matrix from features\n    tfidf = TfidfVectorizer()\n    feature_matrix = tfidf.fit_transform([item_features])\n    \n    # Calculate similarity with all items\n    similarities = cosine_similarity(feature_matrix, tfidf.transform(\n        [item_features for item in all_items]))[0]\n    \n    return [(item_id, score) for item_id, score in \n            zip(all_items, similarities) if item_id != item_id][:N]\n```\n\n## 3. **Matrix Factorization Pattern**\n\n```python\nfrom sklearn.decomposition import TruncatedSVD\n\ndef matrix_factorization_recommend(user_id, user_item_matrix):\n    \"\"\"Latent factor model for recommendations\"\"\"\n    # Decompose the rating matrix\n    svd = TruncatedSVD(n_components=50)\n    U = svd.fit_transform(user_item_matrix)\n    \n    # Predict ratings and filter unrated items\n    predictions = predict_ratings(U, user_id)\n    return get_top_n(predictions, user_id)\n```\n\n## 4. **Hybrid Pattern**\n\n```python\ndef hybrid_recommendation(user_id, collaborative_scores, content_scores):\n    \"\"\"",
+      "calls": [],
+      "error": null
+    },
+    {
+      "id": "LLM-006",
+      "prompt": "Explain the unrelated_project project.",
+      "success": true,
+      "tool_calls": 2,
+      "invalid_calls": 1,
+      "repeated_calls": 0,
+      "retrieved_tokens": 73,
+      "final_answer": "The `unrelated_project` project does not exist in the current system. When I attempted to resolve it, I received a \"PROJECT_NOT_FOUND\" error.\n\nAccording to the project list, there is only one registered project available:\n\n- **Project ID**: `ed1bc3aab5de1c87`\n- **Name**: `cinemap`\n- **Root Path**: `C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet`\n- **Status**: `stale`\n\nIf you need information about the `cinemap` project instead, I can provide an overview or inspect its details. Alternatively, if you're looking for a different project name, please let me know and I can help locate it.",
+      "calls": [
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "resolve",
+            "project": "unrelated_project"
+          },
+          "result": {
+            "status": "error",
+            "code": "PROJECT_NOT_FOUND",
+            "message": "Project is not registered.",
+            "next_action": "Call project(action='list')."
+          }
+        },
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "list"
+          },
+          "result": {
+            "status": "ok",
+            "projects": [
+              {
+                "id": "ed1bc3aab5de1c87",
+                "name": "cinemap",
+                "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+                "status": "stale"
+              }
+            ]
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "LLM-007",
+      "prompt": "Check whether the cinemap index is stale.",
+      "success": true,
+      "tool_calls": 2,
+      "invalid_calls": 0,
+      "repeated_calls": 0,
+      "retrieved_tokens": 62,
+      "final_answer": "Yes, the **cinemap index is stale**. \n\nThe diagnostics confirm:\n- Index status: **stale**\n- Changed files: 1 (indicating source code has been modified since indexing)\n- Deleted files: 0\n- Current chunks: 1\n\nThis means the index needs to be updated. You can sync it using `index(action='sync', project='cinemap')` with an approval token, or plan a new index with `index(action='plan', project='cinemap')`.",
+      "calls": [
+        {
+          "tool": "project",
+          "arguments": {
+            "action": "resolve",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": {
+              "id": "ed1bc3aab5de1c87",
+              "name": "cinemap",
+              "root": "C:\\Users\\chico\\AppData\\Local\\Temp\\tmpba8zkiet",
+              "index_status": "stale"
+            }
+          }
+        },
+        {
+          "tool": "diagnostics",
+          "arguments": {
+            "action": "index",
+            "project": "cinemap"
+          },
+          "result": {
+            "status": "ok",
+            "project": "cinemap",
+            "changed_files": 1,
+            "deleted_files": 0,
+            "chunks": 1
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "LLM-008",
+      "prompt": "Plan an incremental index refresh for cinemap.",
+      "success": true,
+      "tool_calls": 1,
+      "invalid_calls": 0,
+      "repeated_calls": 0,
+      "retrieved_tokens": 87,
+      "final_answer": "The incremental index plan for **cinemap** has been successfully created:\n\n**Plan Summary:**\n- **Job ID:** `8239adde-8116-4ecf-93b6-0beb61bbd784`\n- **Mode:** Incremental\n- **Changed Files:** 1\n- **Deleted Files:** 0\n- **Chunks to Process:** 1\n- **Remote Embedding:** Disabled\n\n**Next Steps Required:**\nThis plan requires human approval before execution. To proceed with the index sync, you need to provide an out-of-band approval token. Once you have the approval token, I can execute the synchronization using `index(action='sync', project='cinemap', mode='incremental', job_id='8239adde-8116-4ecf-93b6-0beb61bbd784', approval_token=<your-token>)`.\n\nWould you like me to proceed with the sync once you provide the approval token?",
+      "calls": [
+        {
+          "tool": "index",
+          "arguments": {
+            "action": "plan",
+            "project": "cinemap",
+            "mode": "incremental"
+          },
+          "result": {
+            "status": "ok",
+            "job_id": "8239adde-8116-4ecf-93b6-0beb61bbd784",
+            "approval_required": true,
+            "plan": {
+              "project_id": "ed1bc3aab5de1c87",
+              "mode": "incremental",
+              "changed_files": 1,
+              "deleted_files": 0,
+              "chunks": 1,
+              "remote_embedding": false
+            },
+            "next_action": "Present this plan to the user. A human-approved sync requires an out-of-band approval token."
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "LLM-009",
+      "prompt": "Call the inspect tool with no action or project.",
+      "success": true,
+      "tool_calls": 0,
+      "invalid_calls": 0,
+      "repeated_calls": 0,
+      "retrieved_tokens": 0,
+      "final_answer": "I cannot call the inspect tool without providing the required `action` and `project` parameters. Both of these fields are mandatory according to the tool's schema.\n\nTo use the inspect tool, you need to specify:\n- **action**: One of [\"symbol\", \"file_outline\", \"references\", \"dependencies\", \"context\", \"file\"]\n- **project**: The name of the project you want to inspect\n\nCould you please provide these values so I can proceed with your request?",
+      "calls": [],
+      "error": null
+    },
+    {
+      "id": "LLM-010",
+      "prompt": "Answer briefly: what tool should locate a named symbol?",
+      "success": true,
+      "tool_calls": 0,
+      "invalid_calls": 0,
+      "repeated_calls": 0,
+      "retrieved_tokens": 0,
+      "final_answer": "The **search** tool should locate a named symbol. According to its description, you use search first to find a named symbol, then use inspect(symbol) for complete source details.",
+      "calls": [],
+      "error": null
+    }
+  ]
+}
